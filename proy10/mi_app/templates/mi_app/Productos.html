@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+<body>
+<h1> Productos </h1>
+<h3>{{ mensaje }}</h3>
+
+<p><a href="{% url 'producto_create' %}">Crear nuevo producto</a></p>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Editar</th>
+        <th>Eliminar</th>
+    </tr>
+    {% for producto in productos %}
+    <tr>
+        <td>{{ producto.id }}</td>
+        <td>{{ producto.nombre }}</td>
+        <td>{{ producto.precio }}</td>
+        <td>{{ producto.cantidad }}</td>
+        <td><a href="{% url 'productos_update' producto.id %}">Editar</a></td>
+        <td><a href="{% url 'productos_delete' producto.id %}">Eliminar</a></td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

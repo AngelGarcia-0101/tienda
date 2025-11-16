@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear/Editar producto</title>
+</head>
+<body>
+
+
+<h1>{% if producto %} Editar producto {% else %} Crear producto {% endif %}</h1>
+<p><a href="{% url 'productos_list' %}">Regresar</a></p>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Nombre: </label><br/>
+    <input type="text" name="nombre" value="{{ producto.nombre }}"/><br/><br/>
+    <label>Precio: </label><br/>
+    <input type="number" step="0.01" name="precio" value="{{ producto.precio }}"/><br/><br/>
+    <label>cantidad: </label><br/>
+    <input type="number" step="1" name="cantidad" value="{{ producto.cantidad }}"/><br/><br/>
+    <input type="submit"/>
+</form>
+</body>
+</html>

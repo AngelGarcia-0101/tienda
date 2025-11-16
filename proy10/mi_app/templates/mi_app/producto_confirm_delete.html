@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar producto</title>
+</head>
+<body>
+
+    <h1>Eliminar producto</h1>
+    <p><a href="{% url 'productos_list' %}">Regresar</a></p>
+
+    <form method="POST">
+        {% csrf_token %}
+            <label>Estas seguro que quieres eliminar el producto <b>{{producto.nombre }}</b> ? </label><br/><br/>
+        <input type="submit"/>
+
+    </form>
+</body>
+</html>
